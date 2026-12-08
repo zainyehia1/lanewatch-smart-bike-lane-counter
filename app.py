@@ -6,7 +6,7 @@ app = Flask(__name__)
 
 # Bikes counted in the last 1-minute window
 NOT_BUSY_MAX = 9      # 0-9  : Not busy
-MILDLY_BUSY_MAX = 19   # 11-20 : Mildly busy, 20+ : Busy
+MILDLY_BUSY_MAX = 19   # 11-19 : Mildly busy, 20+ : Busy
 STALE_SECONDS = 90     # no update for this long = show 0 / device offline
 
 lock = Lock()
