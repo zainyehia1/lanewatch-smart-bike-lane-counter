@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#f6f7f3" />
+        <title>Lachine Canal Bike Lane — LaneWatch</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='style.css') }}"
+        />
+    </head>
+    <body>
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="LaneWatch home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <circle
+                            cx="9"
+                            cy="22"
+                            r="5.2"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        />
+                        <circle
+                            cx="24"
+                            cy="22"
+                            r="5.2"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        />
+                        <path
+                            d="M9 22l5.4-10h4.1M14.4 12l5.2 10M14.4 12H10M19.6 22h4.4M18 8h3"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </span>
+                <span>lanewatch</span>
+            </a>
+            <span class="topbar-note">BIKE LANE CONDITIONS</span>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">
+                        <span class="location-dot"></span> MONTRÉAL, QUÉBEC
+                    </p>
+                    <h1>
+                        A better ride<br />starts with <span>knowing.</span>
+                    </h1>
+                    <p class="intro">
+                        See how busy the bike lane is before you ride. Live
+                        conditions for one of Montréal's favourite cycling
+                        routes.
+                    </p>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="sun"></div>
+                    <div class="horizon"></div>
+                    <div class="canal"></div>
+                    <div class="path"></div>
+                    <div class="tree tree-one"></div>
+                    <div class="tree tree-two"></div>
+                    <div class="tree tree-three"></div>
+                    <div class="bike-silhouette">
+                        <svg viewBox="0 0 180 100" fill="none">
+                            <circle
+                                cx="37"
+                                cy="69"
+                                r="25"
+                                stroke="currentColor"
+                                stroke-width="3"
+                            />
+                            <circle
+                                cx="143"
+                                cy="69"
+                                r="25"
+                                stroke="currentColor"
+                                stroke-width="3"
+                            />
+                            <path
+                                d="M37 69l29-43 31 43H37l29-43h25m3 0h18m-15 0 22 43m-22-43-16 0"
+                                stroke="currentColor"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                            <path
+                                d="M54 17h20m40 0h17"
+                                stroke="currentColor"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <section class="location-heading">
+                <div>
+                    <p class="eyebrow">LIVE LANE STATUS</p>
+                    <h2>Lachine Canal <span>Bike Lane</span></h2>
+                    <p class="location-subtitle">Griffintown · Montréal</p>
+                </div>
+                <div class="live-label">
+                    <span class="live-pulse"></span> LIVE UPDATES
+                </div>
+            </section>
+
+            <section class="status-card" aria-live="polite">
+                <div class="status-topline">
+                    <span class="status-caption">CURRENT LANE OCCUPANCY</span>
+                    <span class="updated" id="updated-time"
+                        >Waiting for update</span
+                    >
+                </div>
+                <div class="status-content">
+                    <div class="count-block">
+                        <div class="count-number" id="bike-count">0</div>
+                        <div class="count-label">bikes in the lane</div>
+                    </div>
+                    <div class="status-divider"></div>
+                    <div class="condition-block">
+                        <span
+                            class="condition-indicator not-busy"
+                            id="condition-indicator"
+                        ></span>
+                        <div>
+                            <div class="condition-label" id="condition-label">
+                                Not Busy
+                            </div>
+                            <p
+                                class="condition-description"
+                                id="condition-description"
+                            >
+                                There is plenty of space in the bike lane.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="status-bottom">
+                    <span class="status-footnote"
+                        >Based on bikes detected in the last 60 seconds</span
+                    >
+                    <span class="device-state" id="device-state"
+                        ><span class="device-dot"></span> Awaiting device
+                        data</span
+                    >
+                </div>
+            </section>
+        </main>
+        <script src="/static/app.js"></script>
+    </body>
+</html>
